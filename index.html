@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ALPHA_NS_UI - 3D Systems Showcase by N Satish Kumar." />
+    <meta name="author" content="N Satish Kumar" />
+    <title>3D Systems - ALPHA_NS_UI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Oswald:wght@700&family=Montserrat:wght@300;600&display=swap"
+        rel="stylesheet" />
+    <link rel="icon"
+        href="https://image2url.com/r2/default/images/1772305406119-80e0ffb7-52e3-467e-8243-7e0feaab68bc.jpeg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style id="core-css">
+        /* Global Framework Styles */
+        body {
+            background: linear-gradient(135deg, #020617, #0f172a, #020617);
+            background-size: 400% 400%;
+            animation: bgMove 20s ease infinite;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes bgMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        nav.top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(128, 224, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            z-index: 1000;
+        }
+
+        .brand-text {
+            font-weight: 900;
+            font-size: 24px;
+            font-family: monospace;
+            color: #80e0ff;
+            letter-spacing: 2px;
+        }
+
+        /* 3D CORE COMPONENTS */
+
+        /* 1. FLUX CUBE */
+        .cube-container {
+            width: 200px;
+            height: 200px;
+            perspective: 1000px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: cube-rotate 12s infinite linear;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid #80e0ff;
+            background: rgba(128, 224, 255, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 900;
+            color: #80e0ff;
+        }
+
+        .front {
+            transform: rotateY(0deg) translateZ(100px);
+        }
+
+        .back {
+            transform: rotateY(180deg) translateZ(100px);
+        }
+
+        .right {
+            transform: rotateY(90deg) translateZ(100px);
+        }
+
+        .left {
+            transform: rotateY(-90deg) translateZ(100px);
+        }
+
+        .top {
+            transform: rotateX(90deg) translateZ(100px);
+        }
+
+        .bottom {
+            transform: rotateX(-90deg) translateZ(100px);
+        }
+
+        @keyframes cube-rotate {
+            from {
+                transform: rotateX(0) rotateY(0);
+            }
+
+            to {
+                transform: rotateX(360deg) rotateY(360deg);
+            }
+        }
+
+        /* 2. ORBITAL NODE */
+        .orbital-system {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .central-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            background: #f43f5e;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 50px #f43f5e;
+        }
+
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 250px;
+            height: 250px;
+            border: 1px dashed rgba(244, 63, 94, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotateX(70deg) rotateY(20deg);
+            animation: orbital-spin 8s linear infinite;
+            transform-style: preserve-3d;
+        }
+
+        .satellite {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #fff;
+        }
+
+        @keyframes orbital-spin {
+            from {
+                transform: translate(-50%, -50%) rotateX(70deg) rotateY(20deg) rotateZ(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotateX(70deg) rotateY(20deg) rotateZ(360deg);
+            }
+        }
+
+        /* 3. PERSPECTIVE GRID */
+        .depth-grid {
+            width: 400px;
+            height: 400px;
+            background-image: linear-gradient(rgba(128, 224, 255, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(128, 224, 255, 0.2) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: rotateX(60deg) translateZ(-50px);
+            animation: grid-move 5s linear infinite;
+        }
+
+        @keyframes grid-move {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 0 40px;
+            }
+        }
+
+        /* 4. BOOK FLIP */
+        .book {
+            width: 200px;
+            height: 300px;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+            transform-origin: left;
+            border-radius: 4px;
+        }
+
+        .page-front,
+        .page-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .page-front {
+            background: #1e293b;
+            color: #fff;
+        }
+
+        .page-back {
+            background: #334155;
+            transform: rotateY(180deg);
+        }
+
+        .book:hover .page {
+            transform: rotateY(-160deg);
+        }
+
+        /* 10 NEW ADVANCED 3D SYSTEMS */
+
+        /* 5. 3D CAROUSEL */
+        .carousel-3d {
+            width: 100px;
+            height: 150px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: carousel-spin 15s infinite linear;
+            margin: auto;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 100px;
+            height: 150px;
+            border: 2px solid #80e0ff;
+            background: rgba(128, 224, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            backface-visibility: hidden;
+            border-radius: 8px;
+        }
+
+        @keyframes carousel-spin {
+            from {
+                transform: rotateY(0);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        /* 6. HELIX DNA */
+        .helix-container {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #80e0ff;
+            border-radius: 50%;
+            position: absolute;
+            animation: helix-move 2s ease-in-out infinite;
+            box-shadow: 0 0 10px #80e0ff;
+        }
+
+        @keyframes helix-move {
+
+            0%,
+            100% {
+                transform: translateY(-100px) translateZ(50px);
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateY(100px) translateZ(-50px);
+                opacity: 0.3;
+            }
+        }
+
+        /* 7. EXPLODING BOX */
+        .explode-cube {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: 1s;
+            margin: auto;
+        }
+
+        .explode-face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid #f43f5e;
+            background: rgba(244, 63, 94, 0.2);
+            transition: 0.8s;
+        }
+
+        .explode-cube:hover .front {
+            transform: rotateY(0) translateZ(150px);
+        }
+
+        .explode-cube:hover .back {
+            transform: rotateY(180deg) translateZ(150px);
+        }
+
+        .explode-cube:hover .right {
+            transform: rotateY(90deg) translateZ(150px);
+        }
+
+        .explode-cube:hover .left {
+            transform: rotateY(-90deg) translateZ(150px);
+        }
+
+        .explode-cube:hover .top {
+            transform: rotateX(90deg) translateZ(150px);
+        }
+
+        .explode-cube:hover .bottom {
+            transform: rotateX(-90deg) translateZ(150px);
+        }
+
+        /* 8. FLOATING PYRAMID */
+        .pyramid-container {
+            width: 200px;
+            height: 200px;
+            perspective: 1000px;
+            margin: auto;
+        }
+
+        .pyramid {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: pyr-rot 10s linear infinite;
+        }
+
+        .side {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 173px solid rgba(128, 224, 255, 0.4);
+            transform-origin: 50% 100%;
+        }
+
+        .s1 {
+            transform: rotateY(0deg) rotateX(30deg);
+        }
+
+        .s2 {
+            transform: rotateY(90deg) rotateX(30deg);
+        }
+
+        .s3 {
+            transform: rotateY(180deg) rotateX(30deg);
+        }
+
+        .s4 {
+            transform: rotateY(270deg) rotateX(30deg);
+        }
+
+        @keyframes pyr-rot {
+            from {
+                transform: rotateY(0);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        /* 9. WAVE MAP */
+        .wave-grid {
+            display: flex;
+            gap: 4px;
+            transform: rotateX(60deg) rotateZ(45deg);
+            height: 200px;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .bar {
+            width: 10px;
+            background: #80e0ff;
+            animation: wave-height 2s ease-in-out infinite;
+            box-shadow: 0 0 15px #80e0ff44;
+        }
+
+        @keyframes wave-height {
+
+            0%,
+            100% {
+                height: 20px;
+            }
+
+            50% {
+                height: 100px;
+            }
+        }
+
+        /* 10. TRIPLE AXIS ORBIT */
+        .triple-orbit {
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            position: relative;
+            margin: auto;
+        }
+
+        .ring-3d {
+            position: absolute;
+            border: 2px solid #f43f5e;
+            border-radius: 50%;
+            inset: 0;
+        }
+
+        .r1 {
+            animation: rot-x 4s infinite linear;
+        }
+
+        .r2 {
+            animation: rot-y 4s infinite linear;
+        }
+
+        .r3 {
+            animation: rot-z 4s infinite linear;
+        }
+
+        @keyframes rot-x {
+            from {
+                transform: rotateX(0);
+            }
+
+            to {
+                transform: rotateX(360deg);
+            }
+        }
+
+        @keyframes rot-y {
+            from {
+                transform: rotateY(0);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        @keyframes rot-z {
+            from {
+                transform: rotateZ(0);
+            }
+
+            to {
+                transform: rotateZ(360deg);
+            }
+        }
+
+
+        /* Showcase Layout */
+        .scanlines::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 9999;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="scanlines pt-32 px-6 pb-20">
+
+    <nav class="top-nav">
+        <div class="flex items-center gap-4">
+            <img src="https://image2url.com/r2/default/images/1772305406119-80e0ffb7-52e3-467e-8243-7e0feaab68bc.jpeg"
+                height="45" width="45" class="rounded shadow-[0_0_15px_#80e0ff]">
+            <div class="brand-text">ALPHA_NS_UI</div>
+        </div>
+        <div class="flex gap-8 items-center">
+            <span class="text-[10px] text-cyan-400 font-black tracking-widest">3D_ENGINE_V1.0</span>
+            <button class="bg-cyan-500 text-black px-4 py-2 font-black text-xs hover:bg-white transition-colors"
+                onclick="alert('3D Systems Loaded')">READY</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto">
+        <header class="mb-20 border-l-8 border-cyan-500 pl-10">
+            <h1 class="text-8xl font-black uppercase text-white tracking-tighter leading-none">3D<br><span
+                    class="text-cyan-500">Spatial</span></h1>
+            <p class="text-slate-400 mt-6 max-w-2xl font-mono text-sm leading-relaxed">
+                Collection of advanced pure-CSS 3D components for immersive spatial interfaces. Designed with
+                hardware-accelerated transforms for the Alpha Node System.
+            </p>
+        </header>
+
+        <div id="showcase-container" class="space-y-32">
+            <!-- COMPONENTS INJECTED HERE -->
+        </div>
+    </main>
+
+    <script>
+        const components = [
+            {
+                name: "Flux Cube",
+                desc: "A pure CSS 3D rotating cube with glassmorphism faces and neon borders.",
+                html: `<div class="cube-container mx-auto">
+    <div class="cube">
+        <div class="cube-face front">A</div>
+        <div class="cube-face back">L</div>
+        <div class="cube-face right">P</div>
+        <div class="cube-face left">H</div>
+        <div class="cube-face top">A</div>
+        <div class="cube-face bottom">_</div>
+    </div>
+</div>`
+            },
+            {
+                name: "Orbital Node",
+                desc: "Solar-inspired central node with rotating satellites and dashed orbital paths.",
+                html: `<div class="orbital-system mx-auto">
+    <div class="central-node"></div>
+    <div class="orbit">
+        <div class="satellite"></div>
+    </div>
+    <div class="orbit" style="width:180px; height:180px; animation-duration: 5s; transform: translate(-50%,-50%) rotateX(-45deg);">
+        <div class="satellite" style="background:#f43f5e; box-shadow: 0 0 20px #f43f5e;"></div>
+    </div>
+</div>`
+            },
+            {
+                name: "Perspective Grid",
+                desc: "Hardware-accelerated infinite scrolling grid with perspective depth.",
+                html: `<div class="h-[300px] overflow-hidden rounded-3xl border border-white/10 flex items-center justify-center bg-black">
+    <div class="depth-grid"></div>
+</div>`
+            },
+            {
+                name: "Book Flip",
+                desc: "Interactive page-turning component utilizing transform-origin mapping.",
+                html: `<div class="book mx-auto">
+    <div class="page">
+        <div class="page-front">
+            <h3 class="font-black">Chapter 01</h3>
+        </div>
+        <div class="page-back">
+            <p class="text-[10px]">ALPHA_NS_UI spatial documentation initialized...</p>
+        </div>
+    </div>
+</div>`
+            },
+            {
+                name: "Holo Prism",
+                desc: "Prism-style holographic component with glowing scanner lines.",
+                html: `<div class="w-[200px] h-[300px] mx-auto relative perspective-[800px] group">
+    <div class="absolute inset-0 bg-cyan-500/20 clip-path-[polygon(50%_0%,_0%_100%,_100%_100%)] rotate-x-[30deg] group-hover:bg-cyan-500/40 transition-all border-b-4 border-cyan-500"></div>
+    <div class="absolute top-[30%] left-0 w-full h-[2px] bg-cyan-400 shadow-[0_0_15px_#22d3ee] animate-pulse"></div>
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-cyan-500 font-black text-xs">SCANNING...</div>
+</div>`
+            },
+            {
+                name: "3D Carousel",
+                desc: "A floating ring of 8 modular cards rotating in 3D space.",
+                html: `<div class="h-[400px] flex items-center justify-center">
+    <div class="carousel-3d">
+        <div class="carousel-item" style="transform: rotateY(0deg) translateZ(250px);">01</div>
+        <div class="carousel-item" style="transform: rotateY(45deg) translateZ(250px);">02</div>
+        <div class="carousel-item" style="transform: rotateY(90deg) translateZ(250px);">03</div>
+        <div class="carousel-item" style="transform: rotateY(135deg) translateZ(250px);">04</div>
+        <div class="carousel-item" style="transform: rotateY(180deg) translateZ(250px);">05</div>
+        <div class="carousel-item" style="transform: rotateY(225deg) translateZ(250px);">06</div>
+        <div class="carousel-item" style="transform: rotateY(270deg) translateZ(250px);">07</div>
+        <div class="carousel-item" style="transform: rotateY(315deg) translateZ(250px);">08</div>
+    </div>
+</div>`
+            },
+            {
+                name: "Helix DNA",
+                desc: "Intertwined double-helix spiral using time-offset depth animations.",
+                html: `<div class="helix-container">
+    <div class="relative w-full h-full flex justify-center items-center">
+        ${Array.from({ length: 20 }).map((_, i) => `<div class="dot" style="left: calc(50% + ${Math.sin(i * 0.5) * 60}px); top: ${i * 15}px; animation-delay: ${i * 0.1}s;"></div>`).join('')}
+        ${Array.from({ length: 20 }).map((_, i) => `<div class="dot" style="left: calc(50% - ${Math.sin(i * 0.5) * 60}px); top: ${i * 15}px; animation-delay: ${i * 0.1 + 1}s; background: #f43f5e; box-shadow: 0 0 10px #f43f5e;"></div>`).join('')}
+    </div>
+</div>`
+            },
+            {
+                name: "Exploding Box",
+                desc: "Interactive geometry that fractures its faces outward on hover.",
+                html: `<div class="h-[400px] flex items-center justify-center">
+    <div class="explode-cube">
+        <div class="explode-face front flex items-center justify-center font-black">BOX</div>
+        <div class="explode-face back"></div>
+        <div class="explode-face right"></div>
+        <div class="explode-face left"></div>
+        <div class="explode-face top"></div>
+        <div class="explode-face bottom"></div>
+    </div>
+</div>`
+            },
+            {
+                name: "Neon Pyramid",
+                desc: "A floating 4-sided prism rotating with glowing edge-glow mapping.",
+                html: `<div class="pyramid-container flex items-center justify-center">
+    <div class="pyramid">
+        <div class="side s1"></div>
+        <div class="side s2" style="border-bottom-color: rgba(128, 224, 255, 0.6);"></div>
+        <div class="side s3"></div>
+        <div class="side s4" style="border-bottom-color: rgba(128, 224, 255, 0.6);"></div>
+    </div>
+</div>`
+            },
+            {
+                name: "3D Wave Map",
+                desc: "Perspective bar-chart layout with staggered wave height animations.",
+                html: `<div class="h-[400px] flex items-center justify-center bg-gray-900/50 rounded-3xl">
+    <div class="wave-grid">
+        ${Array.from({ length: 15 }).map((_, i) => `<div class="bar" style="animation-delay: ${i * 0.1}s; height: ${20 + Math.random() * 50}px;"></div>`).join('')}
+    </div>
+</div>`
+            },
+            {
+                name: "Triple Axis",
+                desc: "Complex orbital system with independent rotations on X, Y, and Z axes.",
+                html: `<div class="h-[400px] flex items-center justify-center">
+    <div class="triple-orbit">
+        <div class="ring-3d r1"></div>
+        <div class="ring-3d r2" style="border-color: #80e0ff;"></div>
+        <div class="ring-3d r3" style="border-color: #fbbf24;"></div>
+        <div class="absolute inset-[40%] bg-white rounded-full shadow-[0_0_30px_#fff]"></div>
+    </div>
+</div>`
+            },
+            {
+                name: "Depth Tunnel",
+                desc: "Layered portal effect creating an infinite tunnel of glowing nodes.",
+                html: `<div class="h-[400px] flex items-center justify-center overflow-hidden bg-black rounded-3xl">
+    <div class="relative w-full h-full perspective-[500px]">
+        ${Array.from({ length: 10 }).map((_, i) => `<div class="absolute inset-0 border-2 border-cyan-500/20 rounded-full" style="transform: translateZ(${-i * 100}px); animation: tunnel 4s linear infinite; animation-delay: ${-i * 0.4}s;"></div>`).join('')}
+    </div>
+    <style>@keyframes tunnel { from { transform: translateZ(-1000px); opacity: 0; } to { transform: translateZ(500px); opacity: 1; } }</style>
+</div>`
+            },
+            {
+                name: "3D Cylinder",
+                desc: "A vertical rotating cylinder with glowing modular segments.",
+                html: `<div class="h-[400px] flex items-center justify-center">
+    <div class="relative w-[150px] h-[250px] transform-style-3d animate-[rot-y_10s_linear_infinite]">
+        ${Array.from({ length: 12 }).map((_, i) => `<div class="absolute inset-0 border-x-2 border-white/20" style="transform: rotateY(${i * 30}deg) translateZ(75px);"></div>`).join('')}
+        <div class="absolute top-0 w-full h-[5px] bg-cyan-500 shadow-[0_0_20px_#06b6d4]"></div>
+        <div class="absolute bottom-0 w-full h-[5px] bg-cyan-500 shadow-[0_0_20px_#06b6d4]"></div>
+    </div>
+</div>`
+            },
+            {
+                name: "Holo Fan",
+                desc: "Rotating holographic blade system with trail persistence effects.",
+                html: `<div class="h-[400px] flex items-center justify-center">
+    <div class="relative w-[200px] h-[200px] animate-[rot-z_2s_linear_infinite] transform-style-3d">
+        <div class="absolute top-1/2 left-0 w-full h-[2px] bg-cyan-400 shadow-[0_0_20px_#22d3ee]"></div>
+        <div class="absolute top-1/2 left-0 w-full h-[2px] bg-cyan-400 shadow-[0_0_20px_#22d3ee] rotate-[120deg]"></div>
+        <div class="absolute top-1/2 left-0 w-full h-[2px] bg-cyan-400 shadow-[0_0_20px_#22d3ee] rotate-[240deg]"></div>
+    </div>
+</div>`
+            },
+            {
+                name: "3D Flow Chart",
+                desc: "Cascading 3D nodes moving through a spatial logic gate.",
+                html: `<div class="h-[400px] flex items-center justify-center bg-blue-950/20 rounded-3xl perspective-[1000px]">
+    <div class="w-full flex justify-around">
+        ${Array.from({ length: 4 }).map((_, i) => `<div class="w-16 h-16 bg-cyan-500/10 border-2 border-cyan-500 rounded-lg flex items-center justify-center font-black animate-bounce" style="animation-delay: ${i * 0.2}s; transform: rotateX(45deg);">${i}</div>`).join('')}
+    </div>
+</div>`
+            }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById('showcase-container');
+            const cssBase = document.getElementById('core-css').innerText;
+
+            components.forEach((comp) => {
+                const section = document.createElement('section');
+                section.className = "showcase-item";
+                section.innerHTML = `
+                <div class="flex flex-col xl:flex-row bg-[#030812] border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+                    <div class="xl:w-[500px] border-b xl:border-b-0 xl:border-r border-white/10 flex flex-col">
+                        <div class="bg-gray-900 px-6 py-4 border-b border-white/10 flex justify-between items-center">
+                            <span class="text-[10px] font-black text-cyan-500 uppercase tracking-widest">${comp.name}.3D</span>
+                            <button class="copy-btn bg-cyan-500 text-black px-3 py-1 font-black text-[10px] rounded hover:bg-white transition-all">COPY_SOURCE</button>
+                        </div>
+                        <div class="p-8 overflow-auto font-mono text-slate-500 text-[11px] h-[350px]">
+                            <pre class="whitespace-pre-wrap">${comp.html.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+                            <p class="mt-4 text-xs italic text-slate-600">${comp.desc}</p>
+                        </div>
+                    </div>
+                    <div class="flex-grow p-20 flex items-center justify-center bg-[#01060f] relative overflow-hidden">
+                        <div class="absolute top-6 left-6 text-[10px] font-bold text-white/10 uppercase tracking-widest">Live_3D_Sim</div>
+                        <div class="w-full">
+                            ${comp.html}
+                        </div>
+                    </div>
+                </div>
+                `;
+                container.appendChild(section);
+
+                section.querySelector('.copy-btn').addEventListener('click', (e) => {
+                    const payload = `<!-- ALPHA_NS 3D COMPONENT: ${comp.name} -->\n<style>\n${cssBase}</style>\n\n${comp.html.trim()}`;
+                    navigator.clipboard.writeText(payload);
+                    e.target.textContent = "COPIED!";
+                    setTimeout(() => e.target.textContent = "COPY_SOURCE", 1500);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
